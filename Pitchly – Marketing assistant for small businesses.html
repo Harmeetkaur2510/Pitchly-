@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pitchly – Marketing assistant for small businesses</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4f7f6;--sf:#fff;--tx:#14213d;--mu:#55627a;--ac:#0f766e;--ac2:#f2b01e;--bd:#d7e0de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1a;--sf:#16282a;--tx:#eaf3f1;--mu:#9bb1ae;--ac:#2dd4bf;--bd:#27403f}}
+:root[data-theme="dark"]{--bg:#0e1a1a;--sf:#16282a;--tx:#eaf3f1;--mu:#9bb1ae;--ac:#2dd4bf;--bd:#27403f}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+header{padding:48px 20px 28px;max-width:960px;margin:auto}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;max-width:14ch}
+header p{max-width:52ch;color:var(--mu);margin:0}
+.logo{font-weight:800;color:var(--ac);margin-bottom:22px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;max-width:960px;margin:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:9px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+main{max-width:960px;margin:auto;padding:12px 20px 60px}
+section[hidden]{display:none}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:22px}
+h2{margin:0 0 4px;font-size:1.5rem}.sub{color:var(--mu);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;margin-top:5px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{margin-top:16px;border:0;background:var(--ac);color:var(--bg);padding:12px 20px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.out{margin-top:18px;display:grid;gap:12px}
+.item{border-left:4px solid var(--ac2);background:var(--bg);padding:12px 14px;border-radius:0 8px 8px 0;white-space:pre-wrap}
+.item b{display:block}
+.copy{font-size:.8rem;margin-top:6px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:6px;padding:3px 9px;cursor:pointer}
+.kpi{border:1px solid var(--bd);border-radius:10px;padding:12px;background:var(--bg)}.kpi strong{display:block;font-size:1.6rem}
+.bar{height:12px;border-radius:6px;background:var(--ac);margin-top:4px}
+.empty{color:var(--mu)}
+.badge{display:inline-block;background:var(--ac2);color:#14213d;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:600}
+</style></head><body>
+<header><div class="logo">Pitchly</div>
+<h1>Your marketing team, without the agency.</h1>
+<p>Set up your business once. Get captions, campaign ideas, customer groups, offers and a clear read on what's working.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<section id="profile"><div class="panel"><h2>Business profile</h2><p class="sub">Everything else is built from this. Saved in your browser.</p>
+<div class="grid">
+<label>Business name<input id="name" placeholder="Brew &amp; Bean Café"></label>
+<label>Business type<select id="type"><option>Café</option><option>Restaurant</option><option>Local shop</option><option>Home-based business</option><option>Salon / services</option></select></label>
+<label>Location<input id="loc" placeholder="Kuala Lumpur"></label>
+<label>Product or service<input id="prod" placeholder="Cold brew coffee"></label>
+<label>Price (optional)<input id="price" placeholder="12"></label>
+<label>Target audience<select id="aud"><option>Students</option><option>Young professionals</option><option>Families</option><option>Seniors</option><option>Tourists</option></select></label>
+<label>Brand tone<select id="tone"><option>Friendly</option><option>Professional</option><option>Playful</option><option>Premium</option></select></label>
+<label>Unique selling point<input id="usp" placeholder="Roasted fresh every morning"></label></div>
+<button class="btn" id="save">Save profile</button> <span id="saved" class="badge" hidden>Saved</span></div></section>
+
+<section id="content" hidden><div class="panel"><h2>Content generator</h2><p class="sub">Captions and promo text in your brand tone.</p>
+<div class="grid"><label>Platform<select id="plat"><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>TikTok</option></select></label>
+<label>Goal<select id="goal"><option>Announce product</option><option>Drive foot traffic</option><option>Promote an offer</option></select></label></div>
+<button class="btn" id="gen">Generate content</button><div class="out" id="contentOut"></div></div></section>
+
+<section id="campaign" hidden><div class="panel"><h2>Campaign planner</h2><p class="sub">Three campaigns matched to your product and audience.</p><button class="btn" style="margin-top:0" id="plan">Suggest campaigns</button><div class="out" id="campOut"></div></div></section>
+
+<section id="customers" hidden><div class="panel"><h2>Customer groups</h2><p class="sub">Who to reach first, and where.</p><button class="btn" style="margin-top:0" id="seg">Identify customer groups</button><div class="out" id="segOut"></div></div></section>
+
+<section id="offers" hidden><div class="panel"><h2>Offers and discounts</h2><p class="sub">Promotions that protect your margin.</p><button class="btn" style="margin-top:0" id="off">Recommend offers</button><div class="out" id="offOut"></div></div></section>
+
+<section id="analytics" hidden><div class="panel"><h2>Campaign results</h2><p class="sub">Enter your numbers. Sample data is filled in.</p>
+<div class="grid"><label>Spend<input id="spend" type="number" value="150"></label><label>People reached<input id="reach" type="number" value="8000"></label><label>Clicks / enquiries<input id="clicks" type="number" value="320"></label><label>Customers won<input id="conv" type="number" value="38"></label><label>Revenue<input id="rev" type="number" value="520"></label></div>
+<button class="btn" id="an">Analyse results</button><div class="out" id="anOut"></div></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[["profile","Profile"],["content","Content"],["campaign","Campaigns"],["customers","Customers"],["offers","Offers"],["analytics","Analytics"]];
+const nav=$("tabs");
+tabs.forEach(([id,l],i)=>{const b=document.createElement("button");b.textContent=l;b.setAttribute("role","tab");b.setAttribute("aria-selected",i==0);b.onclick=()=>show(id);b.id="t-"+id;nav.appendChild(b)});
+function show(id){tabs.forEach(([t])=>{$(t).hidden=t!=id;$("t-"+t).setAttribute("aria-selected",t==id)});history.replaceState(null,"","#"+id)}
+const F=["name","type","loc","prod","price","aud","tone","usp"];
+function P(){const p={};F.forEach(f=>p[f]=$(f).value.trim());p.name=p.name||"Your business";p.prod=p.prod||"our signature product";p.loc=p.loc||"your area";return p}
+try{const s=JSON.parse(localStorage.getItem("mm")||"null");if(s)F.forEach(f=>{if(s[f])$(f).value=s[f]})}catch(e){}
+$("save").onclick=()=>{try{const o={};F.forEach(f=>o[f]=$(f).value);localStorage.setItem("mm",JSON.stringify(o))}catch(e){}$("saved").hidden=false;setTimeout(()=>$("saved").hidden=true,2000)};
+function render(el,items){const o=$(el);o.innerHTML="";items.forEach(([t,b])=>{const d=document.createElement("div");d.className="item";const h=document.createElement("b");h.textContent=t;d.append(h,b);const c=document.createElement("button");c.className="copy";c.textContent="Copy";c.onclick=()=>{try{navigator.clipboard.writeText(b);c.textContent="Copied"}catch(e){}};d.append(document.createElement("br"),c);o.appendChild(d)})}
+const toneOpen={Friendly:"Hey "+"neighbours!",Professional:"Introducing",Playful:"Psst… guess what's new?",Premium:"Crafted with care:"};
+$("gen").onclick=()=>{const p=P(),g=$("goal").value,pl=$("plat").value;const o=toneOpen[p.tone];const u=p.usp?` ${p.usp}.`:"";
+const price=p.price?` From just ${p.price}.`:"";
+const base={"Announce product":`${o} ${p.prod} is now at ${p.name}.${u}${price} Made for ${p.aud.toLowerCase()} in ${p.loc}.`,"Drive foot traffic":`${o} Looking for ${p.prod} in ${p.loc}? Come visit ${p.name} today.${u} See you soon!`,"Promote an offer":`${o} This week only at ${p.name}: a special deal on ${p.prod}.${price} Show this post to claim it.`};
+const tags="#"+p.loc.replace(/\W/g,"")+" #"+p.type.replace(/\W/g,"")+" #supportlocal";
+const cta={Instagram:"Tap the link in bio to order.",Facebook:"Message us to reserve yours.",WhatsApp:"Reply YES to this message to reserve.",TikTok:"Film your first sip/bite and tag us!"}[pl];
+render("contentOut",[[pl+" caption",base[g]+" "+cta+"\n"+tags],["Short version",base[g].split(". ")[0]+". "+cta],["Poster headline",p.prod.replace(/^./,c=>c.toUpperCase())+" — only at "+p.name]])};
+$("plan").onclick=()=>{const p=P();render("campOut",[["Launch week: "+p.prod,`Goal: awareness. Post 3 teasers, then a launch-day reel at ${p.name}. Channel: Instagram + WhatsApp status. Budget: low.`],["Refer a friend",`Goal: new customers. Existing ${p.aud.toLowerCase()} bring a friend and both get a reward. Channel: WhatsApp and in-store card.`],["Local spotlight",`Goal: trust in ${p.loc}. Partner with a nearby business or creator for a shared giveaway. Channel: Instagram collaboration.`]])};
+const segs={Students:["Students","Price-sensitive, active on TikTok and Instagram, visit after class.","Student deals, group bundles"],"Young professionals":["Young professionals","Time-poor, value convenience and quality.","Pre-order, loyalty stamps, lunch sets"],Families:["Families","Weekend visitors who decide as a group.","Family bundles, kids' freebies"],Seniors:["Seniors","Prefer Facebook and word of mouth.","Morning discounts, simple loyalty card"],Tourists:["Tourists","Search maps and reviews before visiting.","Google Maps listing, photo-friendly specials"]};
+$("seg").onclick=()=>{const p=P();const main=segs[p.aud];const rest=Object.values(segs).filter(s=>s[0]!=p.aud).slice(0,2);
+render("segOut",[["Primary: "+main[0],main[1]+"\nWhat works: "+main[2]],...rest.map(s=>["Also consider: "+s[0],s[1]+"\nWhat works: "+s[2]])])};
+$("off").onclick=()=>{const p=P();const pr=parseFloat(p.price);const e=isNaN(pr)?"":`\nExample: ${pr} becomes ${(pr*.9).toFixed(2)}.`;
+render("offOut",[["Bundle deal",`Pair ${p.prod} with a second item at a set price. Raises order size without cutting your core price.`],["10% first-visit discount",`Give new ${p.aud.toLowerCase()} 10% off to try ${p.name}.${e}`],["Loyalty: buy 5, get 1 free","Brings people back. Cost is about 17% on repeat buyers only."],["Quiet-hours special","Offer a small discount on your slowest day or hour to fill empty time."]])};
+$("an").onclick=()=>{const v=id=>+$(id).value||0;const s=v("spend"),r=v("reach"),c=v("clicks"),n=v("conv"),rev=v("rev");
+const ctr=r?c/r*100:0,cr=c?n/c*100:0,roi=s?(rev-s)/s*100:0,cac=n?s/n:0;
+const k=[["Click rate",ctr.toFixed(1)+"%",Math.min(ctr*10,100)],["Conversion rate",cr.toFixed(1)+"%",Math.min(cr*5,100)],["Cost per customer",cac.toFixed(2),Math.min(cac*10,100)],["Return on spend",roi.toFixed(0)+"%",Math.max(0,Math.min(roi/4,100))]];
+const o=$("anOut");o.innerHTML='<div class="grid">'+k.map(x=>`<div class="kpi">${x[0]}<strong>${x[1]}</strong><div class="bar" style="width:${x[2]}%"></div></div>`).join("")+"</div>";
+const tips=[];
+tips.push(ctr<2?["Low click rate","Your post is seen but not acted on. Try a stronger first line, a clear photo and one call to action."]:["Good click rate","Your message is working. Reuse this style for the next post."]);
+tips.push(cr<10?["Few clicks become customers","Make buying easier: shorter order steps, a clear price, and an offer that expires."]:["Strong conversion","Visitors buy. Spend a little more to reach more people like them."]);
+tips.push(roi<0?["Campaign lost money","Cut spend or switch to free channels like WhatsApp and referrals."]:roi<100?["Profitable, with room to grow","Test two captions side by side and keep the winner."]:["High return","Scale gradually: raise spend by 20% and check results again."]);
+const d=document.createElement("div");d.className="out";o.appendChild(d);d.id="tips";render("tips",tips)};
+const h=location.hash.slice(1);show(tabs.some(t=>t[0]==h)?h:"profile");
+</script></body></html>
